@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+
+# IDE and user files
+.vs/
+*.user
+*.suo
+
+# Secrets
+.env
+.env.*
+secrets.json
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.*.local.json
+*.pfx
+*.p12
+*.pem
+*.key
+*.private.json
+*.publishsettings
+
+# Logs
+*.log
+logs/
