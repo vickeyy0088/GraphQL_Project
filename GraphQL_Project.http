@@ -1,0 +1,67 @@
+@host = http://localhost:5136
+
+### Create
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "mutation { createEmployee(input: { name: \"Test User\", email: \"test@example.com\", phoneNumber: \"9000000000\", city: \"Noida\" }) { id name email phoneNumber city } }" }
+
+### Get all
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "{ employees(skip: 0, take: 20) { id name email phoneNumber city } }" }
+
+### Get by id
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "{ employeeById(id: 1) { id name email phoneNumber city } }" }
+
+### Update
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "mutation { updateEmployee(id: 1, input: { city: \"Delhi\" }) { id name email phoneNumber city } }" }
+
+### Delete
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "mutation { deleteEmployee(id: 1) }" }
+
+### Create project
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "mutation { createProject(input: { name: \"Payroll\", description: \"Salary system\", employeeId: 1 }) { id name employeeId } }" }
+
+### Get all projects
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "{ projects { id name description employeeId } }" }
+
+### Get project by id
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "{ projectById(id: 1) { id name description employeeId } }" }
+
+### Update project
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "mutation { updateProject(id: 1, input: { name: \"Payroll v2\" }) { id name } }" }
+
+### Employee with projects
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "{ employeeById(id: 1) { name projects { id name } } }" }
+
+### Delete project
+POST {{host}}/graphql
+Content-Type: application/json
+
+{ "query": "mutation { deleteProject(id: 1) }" }
